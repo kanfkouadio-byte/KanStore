@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kan Store — Smartphones & matériel informatique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#19181c;
+    --ink-soft:#2b292f;
+    --paper:#faf9f7;
+    --paper-dim:#f0eeea;
+    --orange:#f0790f;
+    --orange-deep:#c85f08;
+    --orange-glow:#ffb066;
+    --green:#2f9e58;
+    --muted:#8a8790;
+    --line:#e7e3dc;
+    --radius-lg: 34px;
+    --radius-md: 22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand-word{font-family:'Baloo 2', sans-serif;}
+  .price{font-family:'JetBrains Mono', monospace;}
+
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,249,247,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+  }
+  .logo-group{display:flex; align-items:center; gap:12px;}
+  .logo-badge{
+    width:42px; height:42px; border-radius:14px;
+    background:var(--orange);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:19px; font-family:'Baloo 2', sans-serif;
+    box-shadow:0 4px 14px rgba(240,121,15,0.35);
+  }
+  .brand-word{font-size:22px; font-weight:700; letter-spacing:-0.3px;}
+  .brand-word span{color:var(--orange);}
+  nav.links{display:flex; gap:28px; font-weight:600; font-size:15px; color:var(--ink-soft);}
+  nav.links a:hover{color:var(--orange);}
+  @media (max-width:760px){ nav.links{display:none;} }
+
+  .cart-btn{
+    position:relative; display:flex; align-items:center; gap:8px;
+    background:var(--ink); color:#fff; padding:11px 18px; border-radius:100px;
+    font-weight:600; font-size:14px;
+  }
+  .cart-btn:hover{background:var(--ink-soft);}
+  .cart-count{
+    position:absolute; top:-8px; right:-8px;
+    background:var(--orange); color:#fff; font-size:11px; font-weight:700;
+    width:20px; height:20px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; max-width:1180px; margin:0 auto;
+    padding:70px 24px 90px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:40px;} }
+  .blob{
+    position:absolute; top:-160px; right:-160px; width:520px; height:520px;
+    background:radial-gradient(circle at 30% 30%, var(--orange-glow), var(--orange) 60%, var(--orange-deep));
+    border-radius:44% 56% 60% 40% / 50% 45% 55% 50%;
+    filter:blur(2px); opacity:0.9; z-index:0;
+    animation: morph 12s ease-in-out infinite;
+  }
+  @keyframes morph{
+    0%,100%{ border-radius:44% 56% 60% 40% / 50% 45% 55% 50%; }
+    50%{ border-radius:60% 40% 45% 55% / 40% 60% 40% 60%; }
+  }
+  @media (prefers-reduced-motion: reduce){ .blob{animation:none;} }
+  .hero-copy{position:relative; z-index:1;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--paper-dim); border:1px solid var(--line);
+    padding:7px 14px; border-radius:100px; font-size:13px; font-weight:600; color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--green);}
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px); line-height:1.05; font-weight:700; letter-spacing:-1px;
+    margin-bottom:20px;
+  }
+  .hero h1 em{font-style:normal; color:var(--orange);}
+  .hero p{font-size:17px; color:var(--ink-soft); max-width:460px; margin-bottom:30px; line-height:1.6;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--orange); color:#fff; padding:15px 26px; border-radius:100px;
+    font-weight:700; font-size:15px; box-shadow:0 10px 24px rgba(240,121,15,0.3);
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1.5px solid var(--ink); padding:14px 24px; border-radius:100px;
+    font-weight:600; font-size:15px;
+  }
+  .hero-visual{
+    position:relative; z-index:1; aspect-ratio:1/1; max-width:380px; margin:0 auto;
+    background:var(--ink); border-radius:var(--radius-lg);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 30px 60px rgba(25,24,28,0.25);
+  }
+  .hero-visual svg{width:55%; height:55%;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{max-width:1180px; margin:0 auto; padding:50px 24px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:26px; gap:16px; flex-wrap:wrap;}
+  .section-head h2{font-size:28px; font-weight:700; letter-spacing:-0.5px;}
+  .section-head .tag{font-size:13px; font-weight:600; color:var(--muted); background:var(--paper-dim); padding:6px 12px; border-radius:100px;}
+
+  /* ---------- PRODUCT GRID ---------- */
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .grid{grid-template-columns:1fr;} }
+
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius-md);
+    padding:22px; display:flex; flex-direction:column; gap:14px;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .card:hover{box-shadow:0 16px 32px rgba(25,24,28,0.08); transform:translateY(-3px);}
+  .card-icon{
+    width:100%; aspect-ratio:4/3; border-radius:16px;
+    background:linear-gradient(135deg, var(--paper-dim), #fff);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-icon svg{width:34%; color:var(--orange);}
+  .card h3{font-size:17px; font-weight:700; letter-spacing:-0.2px;}
+  .card .specs{font-size:13.5px; color:var(--muted); line-height:1.4;}
+  .card-bottom{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:6px;}
+  .card .price{font-size:17px; font-weight:700; color:var(--ink);}
+  .card .price small{font-size:11px; color:var(--muted); font-weight:500;}
+  .add-btn{
+    background:var(--ink); color:#fff; padding:9px 16px; border-radius:100px;
+    font-size:13px; font-weight:700;
+  }
+  .add-btn:hover{background:var(--orange);}
+
+  .soon-card{
+    border:1.5px dashed var(--line); border-radius:var(--radius-md); padding:22px;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+    gap:8px; color:var(--muted); min-height:220px;
+  }
+  .soon-card strong{color:var(--ink-soft); font-size:15px;}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    background:var(--ink); color:#fff; border-radius:var(--radius-lg);
+    max-width:1180px; margin:20px auto 0; padding:36px 30px;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  @media (max-width:760px){ .trust{grid-template-columns:1fr;} }
+  .trust-item{display:flex; gap:14px; align-items:flex-start;}
+  .trust-item svg{width:26px; height:26px; flex-shrink:0; color:var(--orange);}
+  .trust-item h4{font-size:15px; font-weight:700; margin-bottom:4px;}
+  .trust-item p{font-size:13.5px; color:#c7c5cb; line-height:1.5;}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:70px; border-top:1px solid var(--line); padding:44px 24px 30px;}
+  .footer-inner{max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;}
+  .footer-inner p{color:var(--muted); font-size:13.5px;}
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    background:var(--green); color:#fff; width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(47,158,88,0.4);
+  }
+  .wa-float svg{width:26px; height:26px;}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(25,24,28,0.4); z-index:70;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:400px; max-width:92vw;
+    background:#fff; z-index:80; box-shadow:-20px 0 50px rgba(0,0,0,0.15);
+    transform:translateX(100%); transition:transform .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--line);}
+  .drawer-head h3{font-size:19px; font-weight:700;}
+  .close-btn{font-size:22px; color:var(--muted); line-height:1;}
+  .drawer-body{flex:1; overflow-y:auto; padding:20px 24px; display:flex; flex-direction:column; gap:16px;}
+  .empty-cart{color:var(--muted); font-size:14px; text-align:center; padding:60px 0;}
+  .cart-item{display:flex; gap:12px; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--paper-dim);}
+  .cart-item-icon{width:52px; height:52px; border-radius:12px; background:var(--paper-dim); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .cart-item-icon svg{width:22px; color:var(--orange);}
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-size:14px; font-weight:700;}
+  .cart-item-info .price{font-size:13px; color:var(--ink-soft); margin-top:2px;}
+  .qty-ctrl{display:flex; align-items:center; gap:8px;}
+  .qty-ctrl button{width:24px; height:24px; border:1px solid var(--line); border-radius:50%; font-weight:700; font-size:14px;}
+  .qty-ctrl span{font-size:13px; font-weight:600; min-width:16px; text-align:center;}
+  .remove-x{color:var(--muted); font-size:12px; margin-left:6px;}
+  .drawer-foot{border-top:1px solid var(--line); padding:20px 24px 26px;}
+  .total-row{display:flex; justify-content:space-between; font-size:15px; font-weight:700; margin-bottom:16px;}
+  .checkout-btn{
+    width:100%; background:var(--green); color:#fff; padding:15px; border-radius:100px;
+    font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .checkout-btn svg{width:18px; height:18px;}
+  .checkout-btn:disabled{background:var(--muted); cursor:not-allowed;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="logo-group">
+      <div class="logo-badge">kan</div>
+      <div class="brand-word">Kan<span>Store</span></div>
+    </div>
+    <nav class="links">
+      <a href="#redmi">Redmi / Xiaomi</a>
+      <a href="#samsung">Samsung</a>
+      <a href="#iphone">iPhone</a>
+      <a href="#budget">Itel / Infinix / Tecno</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Panier
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob"></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Boutique ouverte — Abidjan</div>
+    <h1>Le smartphone qu'il vous faut, <em>au prix qu'il vous faut.</em></h1>
+    <p>Samsung, iPhone quasi-neuf & scellés, Redmi, Infinix, Itel et Tecno. Choisissez, ajoutez au panier, et commandez en un message WhatsApp.</p>
+    <div class="hero-ctas">
+      <a href="#redmi" class="btn-primary">Voir le catalogue</a>
+      <a href="https://wa.me/2250709949601" target="_blank" class="btn-ghost">Nous écrire</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#f0790f" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<div class="section" id="redmi">
+  <div class="section-head">
+    <h2>Redmi & Xiaomi</h2>
+    <span class="tag">Rapport qualité-prix</span>
+  </div>
+  <div class="grid" id="grid-redmi"></div>
+</div>
+
+<div class="section" id="samsung">
+  <div class="section-head">
+    <h2>Samsung Galaxy</h2>
+    <span class="tag">Fiabilité reconnue</span>
+  </div>
+  <div class="grid" id="grid-samsung"></div>
+</div>
+
+<div class="section" id="iphone">
+  <div class="section-head">
+    <h2>iPhone quasi-neuf & scellés</h2>
+    <span class="tag">Garantie boutique</span>
+  </div>
+  <div class="grid" id="grid-iphone"></div>
+</div>
+
+<div class="section" id="budget">
+  <div class="section-head">
+    <h2>Itel · Infinix · Tecno</h2>
+    <span class="tag">Petits budgets</span>
+  </div>
+  <div class="grid" id="grid-budget"></div>
+</div>
+
+<div class="section">
+  <div class="trust">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+      <div><h4>Appareils testés</h4><p>Chaque appareil est vérifié avant la mise en vente.</p></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <div><h4>Livraison rapide</h4><p>Commande traitée le jour même à Abidjan.</p></div>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+      <div><h4>Commande simple</h4><p>Panier en ligne, confirmation directe sur WhatsApp.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo-group" style="margin-bottom:10px;">
+        <div class="logo-badge" style="width:34px;height:34px;font-size:15px;">kan</div>
+        <div class="brand-word" style="font-size:18px;">Kan<span>Store</span></div>
+      </div>
+      <p>Vente de smartphones et matériel informatique — Abidjan, Côte d'Ivoire.</p>
+    </div>
+    <div>
+      <p>WhatsApp : +225 07 09 94 96 01</p>
+      <p>Commandes traitées du lundi au samedi</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2250709949601" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.03.65.5.24.57.82 1.99.9 2.13.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.12.63-.07.18-.19.75-.87.95-1.17.2-.29.4-.24.66-.15.27.1 1.72.81 2.02.96.29.15.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Votre panier</h3>
+    <button class="close-btn" onclick="closeCart()">&times;</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><span class="price" id="totalPrice">0 CFA</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkoutWhatsApp()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Z"/></svg>
+      Commander sur WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "2250709949601";
+
+  // Chaque produit : id, nom, specs, prix (CFA), catégorie (grille cible)
+  const products = [
+    { id:"redmi-a5",   name:"Redmi A5",           specs:"128 Go stockage · 4 Go RAM", price:62000, grid:"grid-redmi" },
+    { id:"tecno-pop20",name:"Tecno Pop 20",       specs:"128 Go stockage · 4 Go RAM", price:79000, grid:"grid-budget" },
+    { id:"samsung-a07",name:"Samsung Galaxy A07", specs:"64 Go stockage · 3 Go RAM",  price:57000, grid:"grid-samsung" },
+  ];
+
+  const phoneIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2" stroke-linecap="round"/></svg>`;
+
+  function formatCFA(n){ return n.toLocaleString('fr-FR') + " CFA"; }
+
+  function renderCatalog(){
+    const grids = {"grid-redmi":[], "grid-samsung":[], "grid-iphone":[], "grid-budget":[]};
+    products.forEach(p => grids[p.grid].push(p));
+
+    Object.entries(grids).forEach(([gridId, items]) => {
+      const el = document.getElementById(gridId);
+      let html = items.map(p => `
+        <div class="card">
+          <div class="card-icon">${phoneIcon}</div>
+          <h3>${p.name}</h3>
+          <p class="specs">${p.specs}</p>
+          <div class="card-bottom">
+            <div class="price">${formatCFA(p.price)}</div>
+            <button class="add-btn" onclick="addToCart('${p.id}')">Ajouter</button>
+          </div>
+        </div>`).join("");
+
+      if(items.length === 0){
+        html = `<div class="soon-card"><strong>Bientôt disponible</strong><span>De nouveaux modèles arrivent dans cette catégorie très prochainement.</span></div>`;
+      }
+      el.innerHTML = html;
+    });
+  }
+
+  // État du panier (en mémoire, le temps de la visite)
+  let cart = {};
+
+  function addToCart(id){
+    cart[id] = (cart[id] || 0) + 1;
+    updateCartUI();
+    openCart();
+  }
+  function changeQty(id, delta){
+    cart[id] = (cart[id] || 0) + delta;
+    if(cart[id] <= 0) delete cart[id];
+    updateCartUI();
+  }
+  function removeItem(id){
+    delete cart[id];
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    const ids = Object.keys(cart);
+    const count = ids.reduce((sum,id) => sum + cart[id], 0);
+    document.getElementById('cartCount').textContent = count;
+
+    const body = document.getElementById('drawerBody');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    if(ids.length === 0){
+      body.innerHTML = `<div class="empty-cart">Votre panier est vide.<br>Ajoutez un produit pour commencer.</div>`;
+      checkoutBtn.disabled = true;
+    } else {
+      checkoutBtn.disabled = false;
+      body.innerHTML = ids.map(id => {
+        const p = products.find(x => x.id === id);
+        const qty = cart[id];
+        return `
+        <div class="cart-item">
+          <div class="cart-item-icon">${phoneIcon}</div>
+          <div class="cart-item-info">
+            <h4>${p.name}</h4>
+            <div class="price">${formatCFA(p.price)}</div>
+            <div class="qty-ctrl" style="margin-top:6px;">
+              <button onclick="changeQty('${id}', -1)">–</button>
+              <span>${qty}</span>
+              <button onclick="changeQty('${id}', 1)">+</button>
+              <span class="remove-x" onclick="removeItem('${id}')">Retirer</span>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    const total = ids.reduce((sum,id) => sum + products.find(x=>x.id===id).price * cart[id], 0);
+    document.getElementById('totalPrice').textContent = formatCFA(total);
+  }
+
+  function checkoutWhatsApp(){
+    const ids = Object.keys(cart);
+    if(ids.length === 0) return;
+    let msg = "Bonjour Kan Store, je souhaite commander :%0A";
+    let total = 0;
+    ids.forEach(id => {
+      const p = products.find(x => x.id === id);
+      const qty = cart[id];
+      total += p.price * qty;
+      msg += `- ${p.name} x${qty} (${formatCFA(p.price)})%0A`;
+    });
+    msg += `%0ATotal : ${formatCFA(total)}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+  }
+
+  function openCart(){
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeCart(){
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  renderCatalog();
+  updateCartUI();
+</script>
+
+</body>
+</html>
